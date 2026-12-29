@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Cadastro de Alunos</title>
+</head>
+<body>
+<script>
+    let alunos = [];
+    let opcao = "";
+
+    while (opcao !== "0") {
+        opcao = prompt("=== SISTEMA DE ALUNOS ===\n1 - Cadastrar aluno\n2 - Listar alunos\n3 - Atualizar aluno\n4 - Remover aluno\n5 - Pesquisar aluno\n0 - Sair");
+
+        switch (opcao) {
+            case "1": {
+                let nome = prompt("Digite o nome do aluno:");
+                let entrada = prompt("Digite a nota do aluno:");
+                let nota = Number(entrada);
+                if (nome !== null && nome.trim() !== "" && entrada !== null && entrada.trim() !== "" && nota >= 0 && nota <= 10) {
+                    alunos.push({ nome: nome.trim(), nota: nota });
+                    alert("Aluno cadastrado com sucesso!");
+                } else {
+                    alert("Nome ou nota inválida.");
+                }
+                break;
+            }
+            case "2": {
+                if (alunos.length === 0) {
+                    alert("Nenhum aluno cadastrado.");
+                } else {
+                    let lista = "=== ALUNOS CADASTRADOS ===\n";
+                    for (let i = 0; i < alunos.length; i++) {
+                        let situacao = alunos[i].nota >= 7 ? "Aprovado" : "Recuperação";
+                        lista += `${i} - ${alunos[i].nome} | Nota: ${alunos[i].nota} | ${situacao}\n`;
+                    }
+                    alert(lista);
+                    console.log(lista);
+                }
+                break;
+            }
+            case "3": {
+                let entradaIndice = prompt("Digite o índice do aluno:");
+                let indice = Number(entradaIndice);
+                if (entradaIndice !== null && entradaIndice.trim() !== "" && Number.isInteger(indice) && indice >= 0 && indice < alunos.length) {
+                    let nome = prompt("Digite o novo nome:");
+                    let entrada = prompt("Digite a nova nota:");
+                    let nota = Number(entrada);
+                    if (nome !== null && nome.trim() !== "" && entrada !== null && entrada.trim() !== "" && nota >= 0 && nota <= 10) {
+                        alunos[indice].nome = nome.trim();
+                        alunos[indice].nota = nota;
+                        alert("Aluno atualizado com sucesso!");
+                    } else {
+                        alert("Nome ou nota inválida.");
+                    }
+                } else {
+                    alert("Índice inválido.");
+                }
+                break;
+            }
+            case "4": {
+                let entrada = prompt("Digite o índice do aluno:");
+                let indice = Number(entrada);
+                if (entrada !== null && entrada.trim() !== "" && Number.isInteger(indice) && indice >= 0 && indice < alunos.length) {
+                    alunos.splice(indice, 1);
+                    alert("Aluno removido com sucesso!");
+                } else {
+                    alert("Índice inválido.");
+                }
+                break;
+            }
+            case "5": {
+                let pesquisa = prompt("Digite o nome do aluno:");
+                let encontrado = false;
+                if (pesquisa === null || pesquisa.trim() === "") {
+                    alert("Pesquisa inválida.");
+                    break;
+                }
+                for (let i = 0; i < alunos.length; i++) {
+                    if (alunos[i].nome.toLowerCase().includes(pesquisa.trim().toLowerCase())) {
+                        alert(`${alunos[i].nome} | Nota: ${alunos[i].nota}`);
+                        encontrado = true;
+                    }
+                }
+                if (encontrado === false) {
+                    alert("Aluno não encontrado.");
+                }
+                break;
+            }
+            case "0":
+            case null:
+                opcao = "0";
+                alert("Encerrando o sistema...");
+                break;
+            default:
+                alert("Opção inválida.");
+                break;
+        }
+    }
+</script>
+</body>
+</html>
